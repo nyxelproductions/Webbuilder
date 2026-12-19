@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webbuilder</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f4f5f7; color: #1a1a1a; height: 100vh; }
+    .hidden { display: none !important; }
+    #auth { max-width: 360px; margin: 10vh auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+    #auth h1 { margin-top: 0; font-size: 1.4rem; }
+    input, textarea, button { font: inherit; }
+    .field { display: block; width: 100%; padding: 10px; margin: 6px 0 12px; border: 1px solid #ccc; border-radius: 8px; }
+    button.primary { width: 100%; padding: 10px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; }
+    button.primary:disabled { opacity: .5; cursor: default; }
+    button.link { background: none; border: 0; color: #2563eb; cursor: pointer; padding: 0; margin-top: 10px; }
+    .error { color: #b91c1c; margin: 8px 0 0; font-size: .9rem; }
+    .info { color: #166534; margin: 8px 0 0; font-size: .9rem; }
+    #app { display: grid; grid-template-columns: 340px 1fr; height: 100vh; }
+    #chat { display: flex; flex-direction: column; padding: 16px; background: #fff; border-right: 1px solid #e5e7eb; }
+    #chat header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    #log { flex: 1; overflow-y: auto; font-size: .9rem; }
+    .msg { padding: 8px 10px; border-radius: 8px; margin: 6px 0; white-space: pre-wrap; }
+    .msg.user { background: #e0ecff; }
+    .msg.bot { background: #f1f5f9; }
+    #chat form { display: flex; gap: 8px; margin-top: 8px; }
+    #chat textarea { flex: 1; resize: none; height: 70px; padding: 8px; border: 1px solid #ccc; border-radius: 8px; }
+    #chat button { padding: 0 16px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; }
+    #chat button:disabled { opacity: .5; }
+    #usage { font-size: .8rem; color: #6b7280; margin-top: 6px; }
+    #preview { width: 100%; height: 100%; border: 0; background: #fff; }
+    #preview-wrap { height: 100vh; }
+  </style>
+</head>
+<body>
+
+  <!-- Anmeldung -->
+  <section id="auth">
+    <h1 id="auth-title">Anmelden</h1>
+    <form id="auth-form">
+      <label>E-Mail
+        <input class="field" type="email" name="email" required autocomplete="email" />
+      </label>
+      <label>Passwort (mind. 6 Zeichen)
+        <input class="field" type="password" name="password" required minlength="6" autocomplete="current-password" />
+      </label>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAG3rGpvguwaih6zH" data-theme="light"></div>
+      <button class="primary" type="submit" id="auth-submit" style="margin-top:12px">Anmelden</button>
+      <p class="error hidden" id="auth-error"></p>
+      <p class="info hidden" id="auth-info"></p>
+    </form>
+    <button class="link" id="toggle-auth">Noch kein Konto? Registrieren</button>
+  </section>
+
+  <!-- App -->
+  <section id="app" class="hidden">
+    <div id="chat">
+      <header>
+        <strong>Deine Seite</strong>
+        <button class="link" id="logout">Abmelden</button>
+      </header>
+      <div id="log"></div>
+      <div id="usage"></div>
+      <form id="chat-form">
+        <textarea id="prompt" placeholder="z. B. Eine Bäckerei-Seite mit Speisekarte und Kontakt" required></textarea>
+        <button type="submit" id="send">Senden</button>
+      </form>
+    </div>
+    <div id="preview-wrap">
+      <iframe id="preview" sandbox="allow-same-origin"></iframe>
+    </div>
+  </section>
+
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
