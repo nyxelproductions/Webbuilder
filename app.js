@@ -139,7 +139,10 @@ $("chat-form").addEventListener("submit", async (e) => {
     if (res.status === 429) {
       setLog("bot", "Dein Tageslimit ist erreicht. Morgen geht es weiter.");
     } else if (!res.ok) {
-      setLog("bot", `Fehler: ${data.error ?? res.status}. Bitte nochmal versuchen.`);
+      const extra = data.detail
+        ? `\n\nDetail: ${typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail)}`
+        : "";
+      setLog("bot", `Fehler: ${data.error ?? res.status} (Status ${res.status}).${extra}`);
     } else {
       showPreview(data.html);
       setLog("bot", "Seite aktualisiert.");
